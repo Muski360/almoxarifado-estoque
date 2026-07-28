@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Almoxarifado Estoque</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div th:replace="fragments/header :: siteHeader('Almoxarifado Estoque')"></div>
+<main>
+    <div class="container">
+        <p>Bem-vindo ao sistema simples de controle de estoque. Use os botões para ver produtos e acompanhar o histórico de movimentações.</p>
+        <a class="button" th:href="@{/produtos}">Ver produtos</a>
+        <a class="button" th:href="@{/movimentacoes}">Histórico</a>
+    </div>
+</main>
+<footer>
+    <p>Projeto básico de almoxarifado. - &copy; Murilo Dovigo Bastos</p>
+</footer>
+</body>
+</html>

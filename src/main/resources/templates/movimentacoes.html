@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Histórico de Movimentações</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div th:replace="fragments/header :: siteHeader('Histórico de Movimentações')"></div>
+<main>
+    <div class="container">
+        <div class="button-row">
+            <a class="button" th:href="@{/produtos}">Voltar aos produtos</a>
+            <form th:action="@{/movimentacoes/reset}" method="post" style="display: inline;">
+                <button class="button danger" type="submit">Resetar histórico</button>
+            </form>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Data / Hora</th>
+                    <th>Produto</th>
+                    <th>Tipo</th>
+                    <th>Alteração</th>
+                    <th>Estoque anterior</th>
+                    <th>Estoque novo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="mov : ${movimentacoes}">
+                    <td th:text="${#temporals.format(mov.dataHora, 'dd/MM/yyyy HH:mm:ss')}">00/00/0000 00:00:00</td>
+                    <td th:text="${mov.produtoNome}">Produto</td>
+                    <td th:text="${mov.tipo}">Tipo</td>
+                    <td th:text="${mov.quantidadeMudanca}">0</td>
+                    <td th:text="${mov.estoqueAnterior}">0</td>
+                    <td th:text="${mov.estoqueNovo}">0</td>
+                </tr>
+            </tbody>
+        </table>
+        <p th:if="${#lists.isEmpty(movimentacoes)}">Nenhuma movimentação registrada.</p>
+    </div>
+</main>
+<footer>
+    <p>Registra apenas quando o estoque foi alterado com MAIS ou MENOS.</p>
+</footer>
+</body>
+</html>

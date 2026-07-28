@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="siteHeader(title)">
+    <header>
+        <div class="container header-top">
+            <div>
+                <h1 th:text="${title}">Título</h1>
+            </div>
+            <nav class="header-nav">
+                <a th:href="@{/}">Início</a>
+                <a th:href="@{/produtos}">Produtos</a>
+                <a th:href="@{/movimentacoes}">Histórico</a>
+            </nav>
+        </div>
+    </header>
+</div>
+</body>
+</html>
